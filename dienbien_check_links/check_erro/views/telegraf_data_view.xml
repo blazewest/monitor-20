@@ -1,0 +1,213 @@
+<odoo>
+
+    <record id="view_telegraf_data_kanban" model="ir.ui.view">
+        <field name="name">telegraf.data.kanban</field>
+        <field name="model">telegraf.data</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="host"/>
+                <field name="memory_used_percent"/>
+                <field name="cpu_used_percent"/>
+                <field name="n_cpus"/>
+                <field name="last_update"/>
+                <field name="critical_disks"/> <!-- Thêm trường mới -->
+                <field name="web_error_count"/>
+                <field name="ip_lan"/>
+                <field name="ip_wan"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-att-style="record.memory_used_percent.raw_value > 80 ? 'background-color:red;' : 'background-color:blue;'"
+                             class="o_kanban_record oe_kanban_global_click">
+                            <div class="o_kanban_details">
+                                <strong><t t-esc="record.host.value"/></strong>
+                                <div>
+                                    <span>Memory Used: </span>
+                                    <progress max="100" t-att-value="record.memory_used_percent.raw_value"/>
+                                    <span><t t-esc="record.memory_used_percent.value"/>%</span>
+                                </div>
+                                <div>
+                                    <span>CPU Used: </span>
+                                    <progress max="100" t-att-value="record.cpu_used_percent.raw_value"/>
+                                    <span><t t-esc="record.cpu_used_percent.value"/>%</span>
+                                </div>
+                                <div>
+                                    <span>IP LAN: </span>
+                                    <span><t t-esc="record.ip_lan.value"/></span>
+                                </div>
+                                <div>
+                                    <span>IP WAN: </span>
+                                    <span><t t-esc="record.ip_wan.value"/></span>
+                                </div>
+                                <div>
+                                    <span>Số lượng CPU: </span>
+                                    <span><t t-esc="record.n_cpus.value"/></span>
+                                </div>
+                                <div>
+                                    <span>Last Update: </span>
+                                    <span><t t-esc="record.last_update.value"/></span>
+                                </div>
+                                <div>
+                                    <span t-att-style="record.critical_disks.raw_value > 0 ? 'color:red;' : 'color:black;'">
+                                        Số ổ đĩa đầy: </span>
+                                    <span t-att-style="record.critical_disks.raw_value > 0 ? 'color:red;' : 'color:black;'">
+                                        <t t-esc="record.critical_disks.value"/>
+                                    </span>
+                                </div>
+                                <div>
+                                    <span t-att-style="record.web_error_count.raw_value > 0 ? 'color:red;' : 'color:black;'">
+                                        Số lượng web hỏng: </span>
+                                    <span t-att-style="record.web_error_count.raw_value > 0 ? 'color:red;' : 'color:black;'">
+                                        <t t-esc="record.web_error_count.value"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_telegraf_data_tree" model="ir.ui.view">
+        <field name="name">telegraf.data.tree</field>
+        <field name="model">telegraf.data</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="host"/>
+                <field name="memory_used_percent"/>
+                <field name="cpu_used_percent"/>
+                <field name="tcp_established"/>
+                <field name="n_cpus"/>
+                <field name="critical_disks"/>
+                <field name="web_error_count"/>
+                <field name="last_update"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Telegraf Data -->
+    <record id="view_telegraf_data_form" model="ir.ui.view">
+        <field name="name">telegraf.data.form</field>
+        <field name="model">telegraf.data</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="Thông tin chính">
+                        <group>
+                           <field name="host"/>
+                            <field name="memory_total"/>
+                            <field name="memory_used"/>
+                            <field name="memory_available"/>
+                            <field name="memory_used_percent"/>
+                        </group>
+                        <group>
+                            <field name="cpu_used_percent"/>
+                            <field name="n_cpus"/>
+                            <field name="disk_count"/>
+                            <field name="critical_disks"/>
+
+                        </group>
+
+                    </group>
+                    <group string="Kết nối mạng">
+                        <group>
+                            <field name="tcp_established"/>
+                            <field name="tcp_listen"/>
+                            <field name="tcp_time_wait"/>
+                            <field name="udp_socket"/>
+                        </group>
+                        <group>
+                            <field name="ip_lan"/>
+                            <field name="ip_wan"/>
+                            <field name="web_count"/>
+                            <field name="web_error_count"/>
+                        </group>
+                    </group>
+                    <group string="Cài đặt thông báo telegram, zalo ">
+                        <group>
+                            <field name="notify_telegram"/>
+                            <field name="telegram_main_id" invisible="not notify_telegram" />
+<!--                            <field name="telegram_device_id" invisible="not notify_telegram"/>-->
+                            <field name="telegram_http_id" invisible="not notify_telegram" />
+                        </group>
+                        <group>
+                            <field name="notify_zalo"/>
+                            <field name="zalo_oa_id" invisible="not notify_zalo" />
+                            <field name="partner_id" invisible="not notify_zalo" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Thông tin đĩa">
+                            <field name="disk_info_ids" context="{'default_order': 'timestamp desc'}">
+                                <tree editable="bottom">
+                                    <field name="device"/>
+                                    <field name="total"/>
+                                    <field name="used"/>
+                                    <field name="free"/>
+                                    <field name="used_percent"/>
+                                    <field name="timestamp"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Phản hồi của cổng">
+                            <field name="port_response_ids" context="{'default_order': 'timestamp desc'}">
+                                <tree editable="bottom">
+                                    <field name="port"/>
+                                    <field name="protocol"/>
+                                    <field name="response_time"/>
+                                    <field name="result_type"/>
+                                    <field name="timestamp"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Phản hồi HTTP">
+                            <field name="http_response_ids" context="{'default_order': 'timestamp desc'}">
+                                <tree editable="bottom">
+                                    <field name="url"/>
+                                    <field name="response_time"/>
+                                    <field name="http_response_code"/>
+                                    <field name="content_length"/>
+                                    <field name="result_type"/>
+                                    <field name="timestamp"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Thông tin đăng nhập">
+                            <field name="login_attempt_ids" context="{'default_order': 'timestamp desc'}">
+                                <tree editable="bottom">
+                                    <field name="login_date"/>
+                                    <field name="username"/>
+                                    <field name="ip_address"/>
+                                    <field name="status"/>
+                                    <field name="failure_reason"/>
+                                    <field name="process_name"/>
+                                    <field name="logon_type"/>
+                                    <field name="event_id"/>
+                                    <field name="logon_domain"/>
+                                    <field name="timestamp"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_telegraf_data" model="ir.actions.act_window">
+        <field name="name">Telegraf Data</field>
+        <field name="res_model">telegraf.data</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- Menu Items for Telegraf Data -->
+    <menuitem id="menu_telegraf_data_root" name="Giám Sát Hệ Thống" sequence="1" web_icon="check_erro,static/src/img/logo.png"/>
+    <menuitem id="menu_telegraf_data" name="Data" parent="menu_telegraf_data_root" action="action_telegraf_data" sequence="1"/>
+
+    <menuitem id="menu_telegraf_disk_root" name="Thông Tin Ổ Đĩa" parent="menu_telegraf_data_root" action="action_telegraf_disk" sequence="2"/>
+    <menuitem id="menu_telegraf_http_response_root" name="Phản Hồi HTTP" parent="menu_telegraf_data_root" action="action_telegraf_http_response" sequence="5"/>
+    <menuitem id="menu_login_attempt_root" name="Thông Tin Đăng Nhập" parent="menu_telegraf_data_root" action="action_login_attempt" sequence="3"/>
+    <menuitem id="menu_port_response_root" name="Phản hồi của cổng cụ thể" parent="menu_telegraf_data_root" action="action_port_response" sequence="4"/>
+    <menuitem id="menu_telegraf_http_response_notification_root" name="Tình trang web" parent="menu_telegraf_data_root" action="action_telegraf_http_response_notification" sequence="6"/>
+
+</odoo>

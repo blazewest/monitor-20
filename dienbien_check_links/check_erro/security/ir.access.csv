@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ip_wan,ip.wan,model_ip_wan,base.group_user,1,1,1,1
+access_telegraf,telegraf.data,model_telegraf_data,base.group_user,1,1,1,1
+access_telegraf_disk,telegraf.disk,model_telegraf_disk,base.group_user,1,1,1,1
+access_telegraf_http_response,telegraf.http_response,model_telegraf_http_response,base.group_user,1,1,1,1
+access_login_attempt,login.attempt,model_login_attempt,base.group_user,1,1,1,1
+access_telegraf_port_response,telegraf.port_response,model_telegraf_port_response,base.group_user,1,1,1,1
+access_telegraf_http_response_notification,telegraf.http_response_notification,model_telegraf_http_response_notification,base.group_user,1,1,1,1

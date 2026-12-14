@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_zalo_follower_tree" model="ir.ui.view">
+    <field name="name">zalo.follower.tree</field>
+    <field name="model">zalo.follower</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="application_id"/>
+            <field name="id"/>
+        </tree>
+    </field>
+</record>
+
+<record id="view_zalo_follower_form" model="ir.ui.view">
+    <field name="name">zalo.follower.form</field>
+    <field name="model">zalo.follower</field>
+    <field name="arch" type="xml">
+        <form string="Zalo Followers">
+            <header>
+                <button name="action_sync_followers"
+                        type="object"
+                        string="Sync mới"
+                        class="btn-primary"/>
+
+                <button name="action_sync_followers"
+                        type="object"
+                        string="Sync lại toàn bộ"
+                        context="{'sync_all': True}"/>
+                <button name="action_update_avatars"
+                        type="object"
+                        string="Cập nhật ảnh"
+                        class="btn-secondary"/>
+            </header>
+            <sheet>
+                <group>
+                    <field name="application_id"/>
+                </group>
+                <notebook>
+                    <!-- TAB Followers -->
+                    <page string="Followers">
+                        <field name="line_ids" nolabel="1">
+                            <tree editable="bottom">
+                                <field name="user_id"/>
+                                <field name="display_name"/>
+                                <field name="avatar" widget="image" options="{'size': [50, 50]}"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+    <record id="action_zalo_follower" model="ir.actions.act_window">
+        <field name="name">Zalo Followers</field>
+        <field name="res_model">zalo.follower</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+<menuitem id="menu_zalo_follower"
+          name="Followers"
+          parent="odoo_integrate_zalo.zalo_menu_technical"
+          action="action_zalo_follower"/>
+</odoo>

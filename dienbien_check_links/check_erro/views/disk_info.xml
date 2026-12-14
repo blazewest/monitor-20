@@ -1,0 +1,70 @@
+<odoo>
+    <record id="view_telegraf_disk_tree" model="ir.ui.view">
+        <field name="name">telegraf.disk.tree</field>
+        <field name="model">telegraf.disk</field>
+        <field name="arch" type="xml">
+            <tree>
+                    <field name="telegraf_data_id" />
+                    <field name="device" />
+                    <field name="total" />
+                    <field name="used" />
+                    <field name="free" />
+                    <field name="used_percent" />
+                    <field name="timestamp" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_telegraf_disk_pivot" model="ir.ui.view">
+        <field name="name">telegraf.disk.pivot</field>
+        <field name="model">telegraf.disk</field>
+        <field name="arch" type="xml">
+            <pivot string="Disk Information">
+                <field name="device" type="row"/>
+                <field name="timestamp" interval="day" type="column"/>
+                <field name="total" type="measure"/>
+                <field name="used" type="measure"/>
+                <field name="free" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_telegraf_disk_graph_time" model="ir.ui.view">
+        <field name="name">telegraf.disk.graph.time</field>
+        <field name="model">telegraf.disk</field>
+        <field name="arch" type="xml">
+            <graph string="Disk Usage Over Time">
+                <field name="timestamp" type="row" interval="day"/> <!-- nhóm theo ngày -->
+                <field name="total" type="measure" string="Total Space (GB)"/>
+                <field name="used" type="measure" string="Used Space (GB)"/>
+                <field name="free" type="measure" string="Free Space (GB)"/>
+                <field name="used_percent" type="measure" string="Used Percentage (%)"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_telegraf_disk_bar_graph_time" model="ir.ui.view">
+        <field name="name">telegraf.disk.bar.graph.time</field>
+        <field name="model">telegraf.disk</field>
+        <field name="arch" type="xml">
+            <graph string="Disk Usage Over Time" type="bar">
+                <field name="timestamp" type="row" interval="day"/> <!-- nhóm theo ngày -->
+                <field name="total" type="measure" string="Total Space (GB)"/>
+                <field name="used" type="measure" string="Used Space (GB)"/>
+                <field name="free" type="measure" string="Free Space (GB)"/>
+                <field name="used_percent" type="measure" string="Used Percentage (%)"/>
+            </graph>
+        </field>
+    </record>
+
+
+
+    <record id="action_telegraf_disk" model="ir.actions.act_window">
+        <field name="name">Disk Information</field>
+        <field name="res_model">telegraf.disk</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="context">{'group_by': 'telegraf_data_id'}</field>
+    </record>
+
+
+</odoo>
