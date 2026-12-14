@@ -1,0 +1,11 @@
+# Python / AI
+__pycache__/
+*.pyc
+venv/
+.env
+*.pkl
+*.h5
+datasets/ # Nếu bạn có file dữ liệu nặng
+
+# NodeJS / Web
+node_modules/
