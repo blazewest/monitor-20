@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from odoo import models, fields, api
 
-class ZaloTemplate(models.Model):
+class FieldZaloApi(models.Model):
     _name = 'field.zalo.api'
     _description = 'field.zalo.api'
 
@@ -23,7 +23,6 @@ class ZaloTemplate(models.Model):
     @api.depends('model_field_selector')
     def _compute_cumulative_model_field(self):
         for rec in self:
-            name = ''
             name = rec.model_field_selector if rec.model_field_selector else ''
             name_split = name.split('.')
             new_name = ''
@@ -53,33 +52,3 @@ class ZaloTemplate(models.Model):
     def _list_all_models(self):
         self._cr.execute("SELECT model, name FROM ir_model ORDER BY name")
         return self._cr.fetchall()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

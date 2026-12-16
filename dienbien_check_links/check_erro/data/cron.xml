@@ -7,7 +7,6 @@
             <field name="code">model.cron_send_telegram_alerts()</field>
             <field name="interval_number">30</field>
             <field name="interval_type">minutes</field>
-            <field name="numbercall">-1</field>
             <field name="active">True</field>
         </record>
 
@@ -18,7 +17,6 @@
             <field name="code">model.cron_check_server_signal()</field>
             <field name="interval_number">10</field>
             <field name="interval_type">minutes</field>
-            <field name="numbercall">-1</field>
             <field name="active">True</field>
         </record>
 
@@ -29,7 +27,6 @@
             <field name="code">model.cron_notify_http_errors()</field>
             <field name="interval_number">5</field>
             <field name="interval_type">minutes</field>
-            <field name="numbercall">-1</field>
             <field name="active">True</field>
         </record>
 

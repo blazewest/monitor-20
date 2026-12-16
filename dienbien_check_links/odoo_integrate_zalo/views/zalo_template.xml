@@ -23,12 +23,12 @@
                         <notebook colspan="4"  invisible="model == 'false'">
                             <page string="Nội Dung" colspan="4">
                                 <field name="zalo_fields_ids" >
-                                    <tree string="Nội Dung">
+                                    <list string="Nội Dung">
                                         <field name="root_model_name"/>
                                         <field name="cumulative_model_field"/>
                                         <field name="model_field_selector" widget="DynamicModelFieldSelectorChar"/>
                                         <field name="zalo_parameter"/>
-                                    </tree>
+                                    </list>
                                 </field>
                             </page>
                         </notebook>
@@ -37,16 +37,16 @@
             </field>
         </record>
 
-        <record id="zalo_template_view_tree" model="ir.ui.view">
-            <field name="name">zalo_template_view_tree</field>
+        <record id="zalo_template_view_list" model="ir.ui.view">
+            <field name="name">zalo_template_view_list</field>
             <field name="model">zalo.template</field>
             <field name="arch" type="xml">
-                <tree default_order="id desc">
+                <list default_order="id desc">
                     <field name="name"/>
                     <field name="id_template"/>
                     <field name="model"/>
                     <field name="active" widget="boolean_toggle"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -54,9 +54,9 @@
             <field name="name">Zalo template</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">zalo.template</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
             <field name="domain">['|',('active', '=', False),('active','=',True)]</field>
-            <field name="view_id" ref="zalo_template_view_tree"/>
+            <field name="view_id" ref="zalo_template_view_list"/>
         </record>
 <!--        -->
 <!--        zalo log-->
@@ -74,22 +74,22 @@
                 </form>
             </field>
         </record>
-        <record id="zalo_log_view_tree" model="ir.ui.view">
-            <field name="name">zalo_log_view_tree</field>
+        <record id="zalo_log_view_list" model="ir.ui.view">
+            <field name="name">zalo_log_view_list</field>
             <field name="model">zalo.log</field>
             <field name="arch" type="xml">
-                <tree create="0" edit="0" default_order="id desc">
+                <list create="0" edit="0" default_order="id desc">
                     <field name="messenger"/>
                     <field name="create_date" string="Thời điểm tạo"/>
-                </tree>
+                </list>
             </field>
         </record>
         <record id="zalo_log_action" model="ir.actions.act_window">
             <field name="name">Zalo log</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">zalo.log</field>
-            <field name="view_mode">tree,form</field>
-            <field name="view_id" ref="zalo_log_view_tree"/>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="zalo_log_view_list"/>
         </record>
 <!--        -->
 

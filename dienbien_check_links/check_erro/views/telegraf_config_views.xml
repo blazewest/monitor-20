@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- list View -->
+    <record id="view_telegraf_config_list" model="ir.ui.view">
+        <field name="name">telegraf.config.list</field>
+        <field name="model">telegraf.config</field>
+        <field name="arch" type="xml">
+            <list string="Cấu hình Telegraf">
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="host"/>
+                <field name="odoo_url"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_telegraf_config_form" model="ir.ui.view">
+        <field name="name">telegraf.config.form</field>
+        <field name="model">telegraf.config</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình Telegraf">
+                <header>
+                    <button name="action_download_installer"
+                            string="⬇ Tải Installer (.cmd)"
+                            type="object"
+                            class="btn-primary"
+                            help="Tải file .cmd — double-click để cài tự động toàn bộ Telegraf"/>
+                    <button name="action_download_config"
+                            string="⬇ Tải telegraf.conf"
+                            type="object"/>
+                    <button name="action_regenerate_token"
+                            string="⟳ Tạo lại Token"
+                            type="object"
+                            confirm="Tạo lại token? Link cũ sẽ KHÔNG dùng được nữa."/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: SRV-HSCV-DIENBIENPHU"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Thông tin máy chủ">
+                            <field name="machine_id"/>
+                            <field name="host"/>
+                        </group>
+                        <group string="Agent Settings">
+                            <field name="agent_interval"/>
+                            <field name="metric_batch_size"/>
+                            <field name="metric_buffer_limit"/>
+                        </group>
+                    </group>
+
+                    <!-- === Link tải tự động cho KTV === -->
+                    <group string="Link tải tự động (gửi cho KTV cài đặt)"
+                           colspan="2">
+                        <field name="installer_url"
+                               widget="copy_to_clipboard"/>
+                        <field name="config_download_url"
+                               widget="copy_to_clipboard"/>
+                        <field name="download_token"
+                               readonly="1"
+                               groups="base.group_system"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Odoo Output">
+                            <group>
+                                <field name="odoo_url"/>
+                            </group>
+                        </page>
+                        <page string="Giám sát Disk &amp; Web">
+                            <group>
+                                <field name="disk_critical_threshold"/>
+                            </group>
+                            <group string="URLs cần kiểm tra (mỗi dòng 1 URL)">
+                                <field name="monitored_urls" widget="text"
+                                       style="width: 100%; height: 150px; font-family: monospace;"/>
+                                <field name="web_timeout"/>
+                            </group>
+                        </page>
+                        <page string="Windows Events">
+                            <group>
+                                <field name="eventlog_interval"/>
+                            </group>
+                        </page>
+                        <page string="Xem trước (Preview)">
+                            <field name="config_content" widget="text"
+                                   style="width: 100%; height: 400px; font-family: monospace; background-color: #f8f9fa;"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action & Menu -->
+    <record id="action_telegraf_config" model="ir.actions.act_window">
+        <field name="name">Cấu hình Telegraf</field>
+        <field name="res_model">telegraf.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

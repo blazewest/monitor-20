@@ -21,7 +21,7 @@
 
     # always loaded
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         # 'views/views.xml',
         # 'views/templates.xml',
         'views/telebot.xml',

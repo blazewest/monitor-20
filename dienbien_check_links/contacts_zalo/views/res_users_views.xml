@@ -8,8 +8,6 @@
             <xpath expr="//group[1]" position="inside">
                 <group>
                     <field name="id_zalo"/>
-                    <field name="has_document_active_contract"/>
-                    <field name="has_web_active_contract"/>
                 </group>
             </xpath>
             <xpath expr="//field[@name='parent_id']" position="attributes">
@@ -18,18 +16,4 @@
         </field>
     </record>
 
-    <record id="view_res_partner_tree_inherit_zalo" model="ir.ui.view">
-        <field name="name">res.partner.tree.inherit.zalo</field>
-        <field name="model">res.partner</field>
-        <field name="inherit_id" ref="base.view_partner_tree"/>
-        <field name="arch" type="xml">
-            <!-- Thêm sau name cho dễ nhìn -->
-            <xpath expr="//tree" position="inside">
-<!--                <field name="id_zalo"/>-->
-                <field name="has_document_active_contract"  optional="hide"/>
-                <field name="has_web_active_contract" optional="hide"/>
-            </xpath>
-
-        </field>
-    </record>
 </odoo>

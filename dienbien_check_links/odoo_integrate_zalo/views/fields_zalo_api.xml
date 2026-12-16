@@ -17,17 +17,17 @@
         </field>
     </record>
 <!--    widget="rp_field"-->
-    <record id="view_field_zalo_api_tree" model="ir.ui.view">
-        <field name="name">field.zalo.api.tree</field>
+    <record id="view_field_zalo_api_list" model="ir.ui.view">
+        <field name="name">field.zalo.api.list</field>
         <field name="model">field.zalo.api</field>
         <field name="arch" type="xml">
-            <tree string="Fields Zalo">
+            <list string="Fields Zalo">
 <!--                <field name="name"/>-->
                 <field name="root_model_name"/>
                 <field name="cumulative_model_field"/>
                 <field name="model_field_selector" widget="DynamicModelFieldSelectorChar"/>
                 <field name="zalo_parameter"/>
-            </tree>
+            </list>
         </field>
     </record>
 </odoo>

@@ -12,8 +12,6 @@ class ZaloTemplate(models.Model):
     model = fields.Many2one('ir.model')
     zalo_fields_ids = fields.One2many('field.zalo.api', 'zalo_template_id',
                                               string='List fields zalo', copy=True)
-    # contact = fields.Char('Trường liên hệ', required=True)
-
     _sql_constraints = [('code_id_template_uniq', 'unique (id_template)', 'ID mẫu đã tồn tại!')]
 
     def active_template(self):

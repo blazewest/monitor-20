@@ -1,9 +1,9 @@
 <odoo>
-    <record id="view_telegraf_disk_tree" model="ir.ui.view">
-        <field name="name">telegraf.disk.tree</field>
+    <record id="view_telegraf_disk_list" model="ir.ui.view">
+        <field name="name">telegraf.disk.list</field>
         <field name="model">telegraf.disk</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                     <field name="telegraf_data_id" />
                     <field name="device" />
                     <field name="total" />
@@ -11,7 +11,7 @@
                     <field name="free" />
                     <field name="used_percent" />
                     <field name="timestamp" />
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -62,7 +62,7 @@
     <record id="action_telegraf_disk" model="ir.actions.act_window">
         <field name="name">Disk Information</field>
         <field name="res_model">telegraf.disk</field>
-        <field name="view_mode">tree,pivot,graph</field>
+        <field name="view_mode">list,pivot,graph</field>
         <field name="context">{'group_by': 'telegraf_data_id'}</field>
     </record>
 

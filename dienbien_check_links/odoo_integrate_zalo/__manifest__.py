@@ -16,10 +16,12 @@
     ],
     # always loaded
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
+
         'views/zalo_application_views.xml',
-        'views/zalo_template.xml',
         'views/fields_zalo_api.xml',
+        'views/zalo_template.xml',
+
         'views/zalo_follower_views.xml',
     ],
     'license': 'LGPL-3',

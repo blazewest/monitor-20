@@ -16,7 +16,12 @@ class DiskInfo(models.Model):
     disk_chart = fields.Text(string='Biểu đồ', compute='_compute_disk_chart')
 
     # Reference to the main model
-    telegraf_data_id = fields.Many2one('telegraf.data', string='Telegraf Data')
+    telegraf_data_id = fields.Many2one(
+        'telegraf.data',
+        string='Telegraf Data',
+        ondelete='cascade',
+        index=True
+    )
 
     @api.depends('device', 'days')
     def _compute_disk_chart(self):

@@ -30,11 +30,11 @@
             <field name="name">telegram.bot.tree</field>
             <field name="model">telegram.bot</field>
             <field name="arch" type="xml">
-                <tree string="Telegram Bot">
+                <list string="Telegram Bot">
 <!--                    <field name="name"/>-->
                     <field name="token"/>
                     <field name="chat_id"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -42,7 +42,7 @@
         <record id="action_telegram_bot" model="ir.actions.act_window">
             <field name="name">Telegram Bots</field>
             <field name="res_model">telegram.bot</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
         </record>
 
         <!-- Menu item for Telegram Bot -->
