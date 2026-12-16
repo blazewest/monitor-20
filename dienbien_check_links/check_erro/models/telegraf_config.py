@@ -63,14 +63,17 @@ class TelegrafConfig(models.Model):
 
     @api.depends('download_token')
     def _compute_urls(self):
-        base = self.env['ir.config_parameter'].sudo().get_str(
-            'web.base.url', 'http://localhost:8069').rstrip('/')
+        base = (
+                self.env['ir.config_parameter'].sudo().get_str('web.base.url')
+                or 'http://localhost:8069'
+        ).rstrip('/')
         for rec in self:
             if rec.download_token:
                 rec.installer_url = (
                     f"{base}/telegraf/installer/{rec.download_token}.cmd")
+                # SỬA: route public theo token, không phải route <int:config_id>
                 rec.config_download_url = (
-                    f"{base}/telegraf/config/download/{rec.download_token}")
+                    f"{base}/telegraf/config/download/token/{rec.download_token}")
             else:
                 rec.installer_url = ''
                 rec.config_download_url = ''

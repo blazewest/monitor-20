@@ -54,15 +54,10 @@
                     </group>
 
                     <!-- === Link tải tự động cho KTV === -->
-                    <group string="Link tải tự động (gửi cho KTV cài đặt)"
-                           colspan="2">
-                        <field name="installer_url"
-                               widget="copy_to_clipboard"/>
-                        <field name="config_download_url"
-                               widget="copy_to_clipboard"/>
-                        <field name="download_token"
-                               readonly="1"
-                               groups="base.group_system"/>
+                    <group string="Link tải tự động (gửi cho KTV cài đặt)" colspan="2">
+                        <field name="installer_url" widget="copy_to_clipboard"/>
+                        <field name="config_download_url" widget="copy_to_clipboard"/>
+                        <field name="download_token" readonly="1" groups="base.group_system"/>
                     </group>
 
                     <notebook>

@@ -4,12 +4,12 @@
         <div class="d-flex align-items-center" style="gap: 8px;">
             <span class="text-truncate"
                   style="max-width: 380px; font-family: monospace; font-size: 0.85em;"
-                  t-att-title="this.value">
-                <t t-out="this.value or '—'"/>
+                  t-att-title="value">
+                <t t-out="value or '—'"/>
             </span>
             <button type="button"
                     class="btn btn-sm btn-secondary"
-                    t-on-click="this.onCopy"
+                    t-on-click="() => this.onCopy()"
                     title="Copy URL vào clipboard">
                 <i class="fa fa-copy"/> Copy
             </button>
